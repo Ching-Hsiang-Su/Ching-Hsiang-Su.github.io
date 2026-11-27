@@ -4202,14 +4202,6 @@ input, select, textarea {
 		padding-top: 1.5rem;
 	}
 
-	@media screen and (min-width: 737px) {
-
-		body.event-portfolio-page #wrapper section.portfolio-group {
-			margin: 2.25rem 0 0 0;
-		}
-
-	}
-
 	#wrapper section.portfolio-group {
 		display: block;
 		grid-template: none;
@@ -4234,70 +4226,6 @@ input, select, textarea {
 		text-transform: none;
 	}
 
-	.gallery.portfolio-gallery {
-		display: grid;
-		gap: 0.65rem;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		margin: 0;
-		width: 100%;
-	}
-
-	.gallery.portfolio-gallery[data-gallery-count="1"] {
-		grid-template-columns: 1fr;
-	}
-
-	.gallery.portfolio-gallery[data-gallery-count="2"] {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-
-		.gallery.portfolio-gallery > a {
-			aspect-ratio: 4 / 3;
-			background: #f1f1f1;
-			margin: 0;
-			width: auto;
-		}
-
-		.gallery.portfolio-gallery[data-gallery-count="1"] > a {
-			aspect-ratio: 16 / 9;
-		}
-
-			.gallery.portfolio-gallery > a img {
-				height: 100%;
-				min-height: 0;
-				transition: transform 0.35s ease;
-			}
-
-			.gallery.portfolio-gallery > a:hover img {
-				transform: scale(1.035);
-			}
-
-	.landscape-portfolio-page .gallery.portfolio-gallery {
-		align-items: start;
-	}
-
-	.landscape-portfolio-page .gallery.portfolio-gallery > a,
-	.landscape-portfolio-page .gallery.portfolio-gallery[data-gallery-count="1"] > a {
-		align-self: start;
-		aspect-ratio: auto;
-		background-size: contain !important;
-	}
-
-	.landscape-portfolio-page .gallery.portfolio-gallery > a img,
-	.landscape-portfolio-page .portfolio-cover .gallery > a img {
-		height: auto;
-		min-height: 0;
-		object-fit: contain;
-		width: 100%;
-	}
-
-	.landscape-portfolio-page .portfolio-cover .gallery > a {
-		background-size: contain !important;
-	}
-
-	.portfolio-carousel {
-		min-width: 0;
-	}
-
 	.gallery.gallery-lightbox-host {
 		display: block;
 		height: 0;
@@ -4305,80 +4233,6 @@ input, select, textarea {
 		overflow: visible;
 		padding: 0;
 		width: 0;
-	}
-
-	.gallery.portfolio-carousel-track {
-		display: flex;
-		flex-wrap: nowrap;
-		overflow-x: auto;
-		overscroll-behavior-inline: contain;
-		scroll-behavior: smooth;
-		scroll-snap-type: x mandatory;
-		scrollbar-width: none;
-		-webkit-overflow-scrolling: touch;
-	}
-
-		.gallery.portfolio-carousel-track::-webkit-scrollbar {
-			display: none;
-		}
-
-		.gallery.portfolio-carousel-track > a {
-			flex: 0 0 calc((100% - 1.3rem) / 3);
-			scroll-snap-align: start;
-			scroll-snap-stop: always;
-		}
-
-	.portfolio-carousel-controls {
-		align-items: center;
-		display: flex;
-		gap: 0.6rem;
-		justify-content: flex-end;
-		margin-top: 1rem;
-	}
-
-	.portfolio-carousel-status {
-		color: rgba(0, 0, 0, 0.6);
-		font-family: "Raleway", Helvetica, sans-serif;
-		font-size: 0.72rem;
-		letter-spacing: 0.1em;
-		margin-right: auto;
-	}
-
-	.portfolio-carousel-button {
-		align-items: center;
-		border-radius: 50%;
-		display: inline-flex;
-		font-size: 1.1rem;
-		height: 2.75rem;
-		justify-content: center;
-		line-height: 1;
-		padding: 0;
-		width: 2.75rem;
-	}
-
-		.portfolio-carousel-button:before {
-			content: '\2190';
-		}
-
-		.portfolio-carousel-button.next:before {
-			content: '\2192';
-		}
-
-		.portfolio-carousel-button:disabled {
-			cursor: default;
-			opacity: 0.3;
-		}
-
-	@media screen and (max-width: 980px) {
-
-		.gallery.portfolio-gallery {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-
-		.gallery.portfolio-carousel-track > a {
-			flex-basis: calc((100% - 0.65rem) / 2);
-		}
-
 	}
 
 	@media screen and (max-width: 736px) {
@@ -4419,18 +4273,6 @@ input, select, textarea {
 				right: max(0.75rem, env(safe-area-inset-right));
 				top: max(0.75rem, env(safe-area-inset-top));
 			}
-
-		.gallery.portfolio-carousel-track > a {
-			flex-basis: 100%;
-		}
-
-	}
-
-	@media screen and (max-width: 480px) {
-
-		.gallery.portfolio-gallery {
-			grid-template-columns: 1fr;
-		}
 
 	}
 
@@ -4720,7 +4562,6 @@ input, select, textarea {
 	#wrapper > section > header,
 	.video-card,
 	.post-card,
-	.gallery.portfolio-gallery > a,
 	.gallery .modal {
 		transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
 	}
@@ -4815,10 +4656,6 @@ input, select, textarea {
 		color: #08110f;
 	}
 
-	html[data-theme="dark"] .gallery.portfolio-gallery > a {
-		background: #202428;
-	}
-
 	html[data-theme="dark"] .video-card,
 	html[data-theme="dark"] .post-card {
 		background: #1c2024;
@@ -4827,7 +4664,6 @@ input, select, textarea {
 
 	html[data-theme="dark"] .portfolio-cover figcaption,
 	html[data-theme="dark"] .portfolio-group-meta,
-	html[data-theme="dark"] .portfolio-carousel-status,
 	html[data-theme="dark"] .post-meta {
 		color: rgba(242, 244, 243, 0.66);
 	}

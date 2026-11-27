@@ -2,7 +2,7 @@
     'use strict';
 
     var storageKey = 'chinghsiang-theme';
-    var defaultTheme = 'light';
+    var systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
     var savedTheme = null;
 
     try {
@@ -36,28 +36,38 @@
     }
 
     function applyTheme(theme) {
-        var nextTheme = validTheme(theme) ? theme : defaultTheme;
-        document.documentElement.dataset.theme = nextTheme;
-        document.documentElement.style.colorScheme = nextTheme;
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
 
         if (document.readyState !== 'loading') {
-            updateControls(nextTheme);
+            updateControls(theme);
         }
     }
 
     function saveTheme(theme) {
+        savedTheme = theme;
         try {
             window.localStorage.setItem(storageKey, theme);
-            savedTheme = theme;
         } catch (error) {
-            savedTheme = theme;
+            // Keep the choice for this page when storage is unavailable.
         }
     }
 
-    applyTheme(savedTheme);
+    function followSystemTheme() {
+        if (!validTheme(savedTheme)) {
+            applyTheme(systemTheme.matches ? 'dark' : 'light');
+        }
+    }
+
+    if (validTheme(savedTheme)) {
+        applyTheme(savedTheme);
+    } else {
+        followSystemTheme();
+    }
+    systemTheme.addEventListener('change', followSystemTheme);
 
     document.addEventListener('DOMContentLoaded', function () {
-        updateControls(document.documentElement.dataset.theme || defaultTheme);
+        updateControls(document.documentElement.dataset.theme);
 
         document.querySelectorAll('.theme-toggle').forEach(function (button) {
             button.addEventListener('click', function () {

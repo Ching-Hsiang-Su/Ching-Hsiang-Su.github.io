@@ -1,39 +1,81 @@
 {
-  "version": 1,
+  "version": 2,
   "categories": {
     "art": {
       "label": "藝文攝影",
       "page": "gallery-art.html",
       "imageDirectory": "images/portfolio/art",
-      "imagePrefix": "art",
       "thumbnailDirectory": "thumbs",
       "mediumDirectory": "medium",
-      "extension": "webp",
-      "layout": "grid",
       "projects": [
         {
           "id": "timor-contemporary-dance",
           "year": "2021",
           "type": "表演藝術紀錄",
           "title": "蒂摩爾當代肢體解碼",
-          "start": 1,
-          "count": 3
+          "photos": [
+            {
+              "file": "art-01.webp",
+              "w": 1600,
+              "h": 1068
+            },
+            {
+              "file": "art-02.webp",
+              "w": 1600,
+              "h": 1068
+            },
+            {
+              "file": "art-03.webp",
+              "w": 1600,
+              "h": 1068
+            }
+          ]
         },
         {
           "id": "autumn-romance-concert",
           "year": "2020",
           "type": "音樂會紀錄",
           "title": "秋天的隨性與浪漫",
-          "start": 4,
-          "count": 3
+          "photos": [
+            {
+              "file": "art-04.webp",
+              "w": 1600,
+              "h": 1067
+            },
+            {
+              "file": "art-05.webp",
+              "w": 1600,
+              "h": 1067
+            },
+            {
+              "file": "art-06.webp",
+              "w": 1600,
+              "h": 1068
+            }
+          ]
         },
         {
           "id": "wind-over-sizihwan",
           "year": "2020",
           "type": "藝文活動紀錄",
           "title": "御風西灣",
-          "start": 7,
-          "count": 3
+          "photos": [
+            {
+              "file": "art-07.webp",
+              "w": 1600,
+              "h": 1067
+            },
+            {
+              "file": "art-08.webp",
+              "w": 1600,
+              "h": 1067
+            },
+            {
+              "file": "art-09.webp",
+              "w": 1600,
+              "h": 1067
+            }
+          ]
         },
         {
           "id": "beethoven-32-sonatas",
@@ -41,8 +83,18 @@
           "type": "音樂會紀錄",
           "title": "《蛻變》音樂巨匠的一生・貝多芬全套 32 首奏鳴曲音樂會",
           "galleryLabel": "《蛻變》貝多芬鋼琴奏鳴曲音樂會",
-          "start": 10,
-          "count": 2
+          "photos": [
+            {
+              "file": "art-10.webp",
+              "w": 1600,
+              "h": 1067
+            },
+            {
+              "file": "art-11.webp",
+              "w": 1600,
+              "h": 1067
+            }
+          ]
         }
       ]
     },
@@ -50,75 +102,352 @@
       "label": "活動紀錄",
       "page": "gallery-event.html",
       "imageDirectory": "images/portfolio/event",
-      "imagePrefix": "event",
       "thumbnailDirectory": "thumbs",
       "mediumDirectory": "medium",
-      "extension": "webp",
-      "layout": "carousel",
       "projects": [
         {
           "id": "national-high-school-english-speech-contest",
           "year": "2022",
           "type": "競賽紀錄",
           "title": "全國高中生英語演講比賽",
-          "start": 1,
-          "count": 7
+          "photos": [
+            {
+              "file": "event-01.webp",
+              "w": 1600,
+              "h": 1065
+            },
+            {
+              "file": "event-02.webp",
+              "w": 1600,
+              "h": 1065
+            },
+            {
+              "file": "event-03.webp",
+              "w": 1600,
+              "h": 1065
+            },
+            {
+              "file": "event-04.webp",
+              "w": 1600,
+              "h": 1065
+            },
+            {
+              "file": "event-05.webp",
+              "w": 1600,
+              "h": 1065
+            },
+            {
+              "file": "event-06.webp",
+              "w": 1600,
+              "h": 1065
+            },
+            {
+              "file": "event-07.webp",
+              "w": 1600,
+              "h": 1065
+            }
+          ]
         },
         {
           "id": "ait-techcamp-visit",
           "year": "2022",
           "type": "國際交流",
           "title": "AIT TechCamp 訪查",
-          "start": 8,
-          "count": 8
+          "photos": [
+            {
+              "file": "event-08.webp",
+              "w": 1600,
+              "h": 1065
+            },
+            {
+              "file": "event-09.webp",
+              "w": 1600,
+              "h": 1065
+            },
+            {
+              "file": "event-10.webp",
+              "w": 1600,
+              "h": 1065
+            },
+            {
+              "file": "event-11.webp",
+              "w": 1600,
+              "h": 1065
+            },
+            {
+              "file": "event-12.webp",
+              "w": 1600,
+              "h": 1065
+            },
+            {
+              "file": "event-13.webp",
+              "w": 1600,
+              "h": 1065
+            },
+            {
+              "file": "event-14.webp",
+              "w": 1600,
+              "h": 1065
+            },
+            {
+              "file": "event-15.webp",
+              "w": 1600,
+              "h": 1065
+            }
+          ]
         },
         {
           "id": "nsysu-exchange-student-farewell",
           "year": "2022",
           "type": "校園活動",
           "title": "中山大學交換生歡送會",
-          "start": 16,
-          "count": 8
+          "photos": [
+            {
+              "file": "event-16.webp",
+              "w": 1600,
+              "h": 1065
+            },
+            {
+              "file": "event-17.webp",
+              "w": 1600,
+              "h": 1065
+            },
+            {
+              "file": "event-18.webp",
+              "w": 1600,
+              "h": 1065
+            },
+            {
+              "file": "event-19.webp",
+              "w": 1600,
+              "h": 1065
+            },
+            {
+              "file": "event-20.webp",
+              "w": 1600,
+              "h": 1065
+            },
+            {
+              "file": "event-21.webp",
+              "w": 1600,
+              "h": 1065
+            },
+            {
+              "file": "event-22.webp",
+              "w": 1600,
+              "h": 978
+            },
+            {
+              "file": "event-23.webp",
+              "w": 1600,
+              "h": 1065
+            }
+          ]
         },
         {
           "id": "foreign-student-singing-contest",
           "year": "2022",
           "type": "競賽紀錄",
           "title": "外國人華、台語歌唱比賽",
-          "start": 24,
-          "count": 12
+          "photos": [
+            {
+              "file": "event-24.webp",
+              "w": 1600,
+              "h": 1065
+            },
+            {
+              "file": "event-25.webp",
+              "w": 1600,
+              "h": 1065
+            },
+            {
+              "file": "event-26.webp",
+              "w": 1600,
+              "h": 1065
+            },
+            {
+              "file": "event-27.webp",
+              "w": 1600,
+              "h": 1065
+            },
+            {
+              "file": "event-28.webp",
+              "w": 1600,
+              "h": 1065
+            },
+            {
+              "file": "event-29.webp",
+              "w": 1600,
+              "h": 1065
+            },
+            {
+              "file": "event-30.webp",
+              "w": 1600,
+              "h": 1065
+            },
+            {
+              "file": "event-31.webp",
+              "w": 1600,
+              "h": 1067
+            },
+            {
+              "file": "event-32.webp",
+              "w": 1600,
+              "h": 1065
+            },
+            {
+              "file": "event-33.webp",
+              "w": 1600,
+              "h": 1065
+            },
+            {
+              "file": "event-34.webp",
+              "w": 1600,
+              "h": 1065
+            },
+            {
+              "file": "event-35.webp",
+              "w": 1600,
+              "h": 1065
+            }
+          ]
         },
         {
           "id": "taiwan-us-bilingual-education-seminar",
           "year": "2021",
           "type": "研討會紀錄",
           "title": "台美雙語教育研討會",
-          "start": 36,
-          "count": 5
+          "photos": [
+            {
+              "file": "event-36.webp",
+              "w": 1600,
+              "h": 1068
+            },
+            {
+              "file": "event-37.webp",
+              "w": 1600,
+              "h": 1068
+            },
+            {
+              "file": "event-38.webp",
+              "w": 1600,
+              "h": 1068
+            },
+            {
+              "file": "event-39.webp",
+              "w": 1600,
+              "h": 1068
+            },
+            {
+              "file": "event-40.webp",
+              "w": 1600,
+              "h": 1068
+            }
+          ]
         },
         {
           "id": "nsysu-anniversary-sports-day",
           "year": "2021",
           "type": "校園活動",
           "title": "中山大學校慶運動會",
-          "start": 41,
-          "count": 5
+          "photos": [
+            {
+              "file": "event-41.webp",
+              "w": 1600,
+              "h": 1068
+            },
+            {
+              "file": "event-42.webp",
+              "w": 1600,
+              "h": 1068
+            },
+            {
+              "file": "event-43.webp",
+              "w": 1600,
+              "h": 1068
+            },
+            {
+              "file": "event-44.webp",
+              "w": 1600,
+              "h": 1068
+            },
+            {
+              "file": "event-45.webp",
+              "w": 1600,
+              "h": 1068
+            }
+          ]
         },
         {
           "id": "nsysu-kmu-softball-cup",
           "year": "2020",
           "type": "運動賽事",
           "title": "中山高醫攻頂盃壘球賽",
-          "start": 46,
-          "count": 5
+          "photos": [
+            {
+              "file": "event-46.webp",
+              "w": 1600,
+              "h": 1068
+            },
+            {
+              "file": "event-47.webp",
+              "w": 1600,
+              "h": 1068
+            },
+            {
+              "file": "event-48.webp",
+              "w": 1600,
+              "h": 1068
+            },
+            {
+              "file": "event-49.webp",
+              "w": 1600,
+              "h": 900
+            },
+            {
+              "file": "event-50.webp",
+              "w": 1600,
+              "h": 1068
+            }
+          ]
         },
         {
           "id": "nsysu-management-alumni-homecoming",
           "year": "2021",
           "type": "典禮紀錄",
           "title": "中山大學管理學院校友回娘家暨傑出校友頒獎典禮",
-          "start": 51,
-          "count": 6
+          "photos": [
+            {
+              "file": "event-51.webp",
+              "w": 1600,
+              "h": 1065
+            },
+            {
+              "file": "event-52.webp",
+              "w": 1600,
+              "h": 1065
+            },
+            {
+              "file": "event-53.webp",
+              "w": 1600,
+              "h": 1065
+            },
+            {
+              "file": "event-54.webp",
+              "w": 1600,
+              "h": 1065
+            },
+            {
+              "file": "event-55.webp",
+              "w": 1600,
+              "h": 1065
+            },
+            {
+              "file": "event-56.webp",
+              "w": 1600,
+              "h": 1065
+            }
+          ]
         }
       ]
     },
@@ -126,32 +455,79 @@
       "label": "美食棚拍",
       "page": "gallery-food.html",
       "imageDirectory": "images/portfolio/food",
-      "imagePrefix": "food",
       "thumbnailDirectory": "thumbs",
       "mediumDirectory": "medium",
-      "extension": "webp",
-      "layout": "grid",
       "projects": [
         {
           "id": "fu-tian",
           "meta": "品牌餐飲攝影",
           "title": "福田料理 FU-TIAN",
-          "start": 1,
-          "count": 3
+          "photos": [
+            {
+              "file": "food-01.webp",
+              "w": 1600,
+              "h": 1065
+            },
+            {
+              "file": "food-02.webp",
+              "w": 1600,
+              "h": 1065
+            },
+            {
+              "file": "food-03.webp",
+              "w": 1600,
+              "h": 1065
+            }
+          ]
         },
         {
           "id": "white-socks-spicy",
           "meta": "品牌餐飲攝影",
           "title": "白襪子麻辣嘴",
-          "start": 4,
-          "count": 4
+          "photos": [
+            {
+              "file": "food-04.webp",
+              "w": 1600,
+              "h": 1068
+            },
+            {
+              "file": "food-05.webp",
+              "w": 1600,
+              "h": 1068
+            },
+            {
+              "file": "food-06.webp",
+              "w": 1600,
+              "h": 1068
+            },
+            {
+              "file": "food-07.webp",
+              "w": 1600,
+              "h": 1068
+            }
+          ]
         },
         {
           "id": "grilled-bone-academy",
           "meta": "品牌餐飲攝影",
           "title": "烤骨學院",
-          "start": 8,
-          "count": 3
+          "photos": [
+            {
+              "file": "food-08.webp",
+              "w": 1600,
+              "h": 1065
+            },
+            {
+              "file": "food-09.webp",
+              "w": 1600,
+              "h": 1065
+            },
+            {
+              "file": "food-10.webp",
+              "w": 1600,
+              "h": 1065
+            }
+          ]
         }
       ]
     },
@@ -159,70 +535,97 @@
       "label": "風景攝影",
       "page": "gallery-landscape.html",
       "imageDirectory": "images/portfolio/landscape",
-      "imagePrefix": "landscape",
       "thumbnailDirectory": "thumbs",
       "mediumDirectory": "medium",
-      "extension": "webp",
-      "layout": "grid",
-      "dimensions": {
-        "1": [1280, 468],
-        "2": [1048, 1600],
-        "3": [1046, 1600],
-        "4": [882, 1350],
-        "5": [1280, 864],
-        "6": [1269, 1600],
-        "7": [1280, 848],
-        "8": [1280, 842]
-      },
       "projects": [
         {
           "id": "hehuanshan",
           "meta": "台灣・山岳",
           "title": "合歡山",
-          "start": 1,
-          "count": 1
+          "photos": [
+            {
+              "file": "landscape-01.webp",
+              "w": 1280,
+              "h": 468
+            }
+          ]
         },
         {
           "id": "hehuanshan-main-peak",
           "meta": "台灣・山岳",
           "title": "合歡山主峰",
-          "start": 2,
-          "count": 1
+          "photos": [
+            {
+              "file": "landscape-02.webp",
+              "w": 1048,
+              "h": 1600
+            }
+          ]
         },
         {
           "id": "taroko-eternal-spring-shrine",
           "meta": "台灣・峽谷",
           "title": "太魯閣長春祠",
-          "start": 3,
-          "count": 1
+          "photos": [
+            {
+              "file": "landscape-03.webp",
+              "w": 1046,
+              "h": 1600
+            }
+          ]
         },
         {
           "id": "qigu-sandbar",
           "meta": "台灣・海岸",
           "title": "頂頭額沙洲",
-          "start": 4,
-          "count": 1
+          "photos": [
+            {
+              "file": "landscape-04.webp",
+              "w": 882,
+              "h": 1350
+            }
+          ]
         },
         {
           "id": "henningsvaer",
           "meta": "挪威・海港",
           "title": "亨寧斯韋爾 Henningsvær",
-          "start": 5,
-          "count": 1
+          "photos": [
+            {
+              "file": "landscape-05.webp",
+              "w": 1280,
+              "h": 864
+            }
+          ]
         },
         {
           "id": "green-island",
           "meta": "台灣・離島",
           "title": "綠島",
-          "start": 6,
-          "count": 1
+          "photos": [
+            {
+              "file": "landscape-06.webp",
+              "w": 1269,
+              "h": 1600
+            }
+          ]
         },
         {
           "id": "iceland",
           "meta": "冰島・旅行",
           "title": "冰島 Iceland",
-          "start": 7,
-          "count": 2
+          "photos": [
+            {
+              "file": "landscape-07.webp",
+              "w": 1280,
+              "h": 848
+            },
+            {
+              "file": "landscape-08.webp",
+              "w": 1280,
+              "h": 842
+            }
+          ]
         }
       ]
     },

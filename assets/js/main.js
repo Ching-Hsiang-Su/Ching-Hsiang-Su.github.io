@@ -35,35 +35,18 @@
 		});
 
 	// Portfolio data.
-		var imagePath = function(category, index, size) {
-			var number = index < 10 ? '0' + index : String(index),
-				directory = category.imageDirectory;
-
-			if (size === 'thumbnail' && category.thumbnailDirectory)
-				directory += '/' + category.thumbnailDirectory;
-			else if (size === 'medium' && category.mediumDirectory)
-				directory += '/' + category.mediumDirectory;
-
-			return directory + '/' + category.imagePrefix + '-' + number + '.' + (category.extension || 'webp');
-		};
-
 		var renderProject = function($container, categoryName, category, project) {
-			var start = parseInt(project.start, 10),
-				count = parseInt(project.count, 10),
-				label = project.galleryLabel || project.title || '攝影作品',
-				responsiveSizes = (category.layout === 'carousel') ? '(max-width: 736px) 90vw, (max-width: 980px) 45vw, 42vw' : '(max-width: 600px) 90vw, 45vw',
+			var label = project.galleryLabel || project.title || '攝影作品',
+				directory = category.imageDirectory + '/',
+				previewCount = 6,
+				limited = categoryName === 'event' && project.photos.length > previewCount,
 				$group = $('<section />', {
 					'class': 'portfolio-group',
-					id: project.id || undefined
+					id: project.id
 				}),
 				$meta = $('<span class="portfolio-group-meta"></span>'),
-				$gallery = $('<div class="gallery portfolio-gallery"></div>').attr({
-					'data-gallery-category': categoryName,
-					'data-gallery-layout': category.layout || 'grid',
-					'data-gallery-start': start,
-					'data-gallery-count': count,
-					'data-gallery-label': label
-				});
+				$gallery = $('<div class="gallery portfolio-gallery"></div>')
+					.data('project', project);
 
 			if (project.year) {
 				$meta.append($('<time />', {
@@ -80,41 +63,65 @@
 			if ($meta.text())
 				$group.append($meta);
 
-			$group.append($('<h2 class="portfolio-group-title"></h2>').text(project.title));
+			$group.append($('<h2 class="portfolio-group-title"></h2>').text(project.title), $gallery);
 
-			for (var offset = 0; offset < count; offset++) {
-				var index = start + offset,
-					source = imagePath(category, index, 'full'),
-					thumbnailSource = imagePath(category, index, 'thumbnail'),
-					mediumSource = imagePath(category, index, 'medium'),
-					dimensions = category.dimensions && category.dimensions[index],
-					$image = $('<img />', {
-						src: thumbnailSource,
-						srcset: thumbnailSource + ' 720w, ' + mediumSource + ' 1200w',
-						sizes: responsiveSizes,
-						alt: label + '第' + (offset + 1) + '張',
+			$.each(project.photos, function(index, photo) {
+				var thumbnail = directory + category.thumbnailDirectory + '/' + photo.file,
+					medium = directory + category.mediumDirectory + '/' + photo.file,
+					fallbackAlt = label + '第' + (index + 1) + '張',
+					// .attr() keeps width/height as HTML attributes; $(html, props) would set inline styles.
+					$image = $('<img />').attr({
+						width: photo.w,
+						height: photo.h,
+						alt: photo.alt === undefined ? fallbackAlt : photo.alt,
 						loading: 'lazy',
-						decoding: 'async'
-					});
-
-				if (category.thumbnailDirectory)
-					$image.attr('fetchpriority', 'low');
-
-				if (dimensions)
-					$image.attr({
-						width: dimensions[0],
-						height: dimensions[1]
+						decoding: 'async',
+						fetchpriority: 'low',
+						sizes: 'auto, (max-width: 600px) 90vw, (max-width: 1200px) 55vw, 720px',
+						srcset: thumbnail + ' 720w, ' + medium + ' 1200w',
+						src: thumbnail
 					});
 
 				$('<a />', {
-					href: source,
-					'aria-label': '放大查看' + label + '第' + (offset + 1) + '張'
+					href: directory + photo.file,
+					'aria-label': '放大查看' + (photo.alt || fallbackAlt)
 				})
+					.css('--photo-ratio', photo.w / photo.h)
+					.prop('hidden', limited && index >= previewCount)
 					.append($image)
 					.appendTo($gallery);
+			});
+
+			if (limited) {
+				var galleryId = project.id + '-photos',
+					$extraPhotos = $gallery.children('a').slice(previewCount),
+					showAll = '顯示全部 ' + project.photos.length + ' 張',
+					showFewer = '收起照片',
+					$toggle = $('<button />', {
+						type: 'button',
+						'class': 'portfolio-gallery-toggle',
+						'aria-controls': galleryId,
+						'aria-expanded': 'false',
+						'aria-label': showAll + '（' + label + '）',
+						text: showAll
+					});
+
+				$gallery.attr('id', galleryId);
+				$toggle.on('click', function() {
+					var expanded = this.getAttribute('aria-expanded') === 'false',
+						action = expanded ? showFewer : showAll;
+					$extraPhotos.prop('hidden', !expanded);
+					$toggle.text(action).attr({
+						'aria-expanded': String(expanded),
+						'aria-label': action + '（' + label + '）'
+					});
+					if (expanded)
+						$extraPhotos[0].focus();
+				});
+				$group.append($toggle);
 			}
 
-			$group.append($gallery).appendTo($container);
+			$group.appendTo($container);
 		};
 
 		var renderPhotoCategories = function(data) {
@@ -145,111 +152,39 @@
 					throw new Error('找不到影片作品');
 
 				$.each(category.videos, function(_index, video) {
-					var source = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(video.youtubeId),
-						$iframe = $('<iframe />', {
-							src: source,
-							title: video.title,
+					var id = encodeURIComponent(video.youtubeId),
+						$thumbnail = $('<img />').attr({
+							width: 480,
+							height: 360,
+							alt: '',
 							loading: 'lazy',
+							decoding: 'async',
+							src: 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg'
+						}),
+						$play = $('<button />', {
+							type: 'button',
+							'class': 'video-play',
+							'aria-label': '播放影片：' + video.title
+						}).append($thumbnail, $('<span class="video-play-label" aria-hidden="true">播放影片</span>')),
+						$frame = $('<div class="video-frame"></div>').append($play),
+						$card = $('<article class="video-card"></article>')
+							.append($frame, $('<h3></h3>').text(video.title));
+
+					$play.one('click', function() {
+						var $iframe = $('<iframe />', {
+							src: 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1',
+							title: video.title,
 							referrerpolicy: 'strict-origin-when-cross-origin',
 							allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share',
 							allowfullscreen: 'allowfullscreen'
-						}),
-						$frame = $('<div class="video-frame"></div>').append($iframe),
-						$card = $('<article class="video-card"></article>')
-							.append($frame)
-							.append($('<h3></h3>').text(video.title));
+						});
+
+						$play.replaceWith($iframe);
+						$iframe[0].focus({ preventScroll: true });
+					});
 
 					$container.append($card);
 				});
-			});
-		};
-
-		var initializePortfolioCarousels = function() {
-			$('.portfolio-gallery[data-gallery-layout="carousel"]').each(function() {
-
-			var $track = $(this),
-				track = $track[0],
-				count = parseInt($track.data('gallery-count'), 10),
-				label = $track.data('gallery-label') || '作品',
-				$previous = $('<button type="button" class="portfolio-carousel-button previous" aria-label="上一張"></button>'),
-				$next = $('<button type="button" class="portfolio-carousel-button next" aria-label="下一張"></button>'),
-				$status = $('<span class="portfolio-carousel-status" aria-live="polite"></span>');
-
-			$track
-				.addClass('portfolio-carousel-track')
-				.attr({
-					role: 'region',
-					'aria-label': label + '照片輪播',
-					'aria-roledescription': 'carousel',
-					tabindex: '0'
-				})
-				.wrap('<div class="portfolio-carousel"></div>');
-
-			$('<div class="portfolio-carousel-controls"></div>')
-				.append($status, $previous, $next)
-				.insertAfter($track);
-
-			var getStep = function() {
-				var card = $track.children('a').get(0),
-					styles = window.getComputedStyle(track),
-					gap = parseFloat(styles.columnGap || styles.gap) || 0;
-
-				return card ? card.getBoundingClientRect().width + gap : track.clientWidth;
-			};
-
-			var updateControls = function() {
-				var maximum = Math.max(0, track.scrollWidth - track.clientWidth),
-					step = getStep(),
-					card = $track.children('a').get(0),
-					gap = card ? step - card.getBoundingClientRect().width : 0,
-					first = Math.min(count, Math.round(Math.max(0, track.scrollLeft) / step) + 1),
-					visible = Math.max(1, Math.round((track.clientWidth + gap) / step)),
-					last = Math.min(count, first + visible - 1),
-					status = (first === last ? first : first + '–' + last) + ' / ' + count;
-
-				$previous.prop('disabled', track.scrollLeft <= 1);
-				$next.prop('disabled', track.scrollLeft >= maximum - 1);
-				if ($status.text() !== status)
-					$status.text(status);
-			};
-
-			var scrollTo = function(destination) {
-				if (typeof track.scrollTo === 'function')
-					track.scrollTo({ left: destination, behavior: prefersReducedMotion() ? 'instant' : 'smooth' });
-				else
-					$track.stop().animate({ scrollLeft: destination }, prefersReducedMotion() ? 0 : 250);
-			};
-
-			var move = function(direction) {
-				scrollTo(track.scrollLeft + (getStep() * direction));
-			};
-
-			$previous.on('click', function() { move(-1); });
-			$next.on('click', function() { move(1); });
-			$track.on('keydown', function(event) {
-				if (event.target !== track || event.altKey || event.ctrlKey || event.metaKey)
-					return;
-				if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-					event.preventDefault();
-					move(event.key === 'ArrowLeft' ? -1 : 1);
-				}
-				else if (event.key === 'Home' || event.key === 'End') {
-					event.preventDefault();
-					scrollTo(event.key === 'Home' ? 0 : track.scrollWidth);
-				}
-			});
-			var scrollFrame = null;
-			$track.on('scroll', function() {
-				if (scrollFrame !== null)
-					return;
-				scrollFrame = window.requestAnimationFrame(function() {
-					scrollFrame = null;
-					updateControls();
-				});
-			});
-			$window.on('resize', updateControls);
-			updateControls();
-
 			});
 		};
 
@@ -257,14 +192,13 @@
 
 		if ($portfolioDataTargets.length) {
 			$.ajax({
-				url: 'portfolio.json',
+				url: 'portfolio.json?v=2',
 				dataType: 'json'
 			})
 				.done(function(data) {
 					try {
 						renderPhotoCategories(data);
 						renderVideos(data);
-						initializePortfolioCarousels();
 					}
 					catch (error) {
 						$portfolioDataTargets
@@ -288,19 +222,30 @@
 
 	// Gallery.
 		var $galleryModalHost = $('<div class="gallery gallery-lightbox-host"></div>').appendTo($body),
-			$galleryModal = $('<div class="modal" tabindex="-1" role="dialog" aria-modal="true" aria-hidden="true" aria-label="作品預覽"><button type="button" class="modal-close" aria-label="關閉作品預覽"></button><button type="button" class="modal-navigation previous" aria-label="上一張"></button><div class="inner"><img alt="" /></div><div class="modal-error" role="status" hidden><p>圖片暫時無法載入，請重試或切換其他照片。</p><button type="button" class="modal-retry">重新載入</button></div><button type="button" class="modal-navigation next" aria-label="下一張"></button><span class="modal-status" aria-live="polite"></span></div>').appendTo($galleryModalHost),
+			$galleryModal = $('<div class="modal" tabindex="-1" role="dialog" aria-modal="true" aria-hidden="true" aria-label="作品預覽"><button type="button" class="modal-close" aria-label="關閉作品預覽"></button><button type="button" class="modal-navigation previous" aria-label="上一張"></button><div class="inner"><img alt="" /></div><div class="modal-error" role="status" hidden><p>圖片暫時無法載入，請重試或切換其他照片。</p><button type="button" class="modal-retry">重新載入</button></div><button type="button" class="modal-navigation next" aria-label="下一張"></button><div class="modal-caption" aria-live="polite" aria-atomic="true" hidden><span class="modal-project"></span><span class="modal-status"></span></div></div>').appendTo($galleryModalHost),
 			$galleryImage = $galleryModal.find('img'),
 			$galleryClose = $galleryModal.find('.modal-close'),
 			$galleryPrevious = $galleryModal.find('.modal-navigation.previous'),
 			$galleryNext = $galleryModal.find('.modal-navigation.next'),
+			$galleryCaption = $galleryModal.find('.modal-caption'),
+			$galleryProject = $galleryCaption.find('.modal-project'),
 			$galleryStatus = $galleryModal.find('.modal-status'),
 			$galleryError = $galleryModal.find('.modal-error'),
 			backgroundElements = [],
 			swipeStart = null;
 
+		var isGalleryImage = function(link) {
+			return /\.(jpe?g|gif|png|webp)(\?.*)?$/i.test(link.getAttribute('href') || '');
+		};
+
 		var getGalleryItems = function($link) {
+			if ($link.closest('.portfolio-gallery').length)
+				return $('.portfolio-gallery > a');
+			if ($link.closest('.portfolio-cover').length)
+				return $link;
+
 			return $link.closest('.gallery').find('a').filter(function() {
-				return ($(this).attr('href') || '').match(/\.(jpe?g|gif|png|webp)(\?.*)?$/i);
+				return isGalleryImage(this);
 			});
 		};
 
@@ -313,6 +258,7 @@
 
 			index = Math.max(0, Math.min(index, count - 1));
 			var $link = items.eq(index),
+				project = $link.parent('.portfolio-gallery').data('project'),
 				activeControl = document.activeElement,
 				href = $link.attr('href'),
 				alt = $link.find('img').attr('alt') || '';
@@ -323,7 +269,9 @@
 			$galleryImage.attr({ src: href, alt: alt });
 			$galleryPrevious.prop('disabled', index === 0);
 			$galleryNext.prop('disabled', index === count - 1);
+			$galleryProject.text(project ? [project.title, project.year].filter(Boolean).join('・') : '');
 			$galleryStatus.text((index + 1) + ' / ' + count);
+			$galleryCaption.prop('hidden', !project && count === 1);
 			if ($galleryModal.hasClass('visible') && (activeControl.disabled || $galleryError[0].contains(activeControl)))
 				$galleryClose[0].focus({ preventScroll: true });
 		};
@@ -332,7 +280,9 @@
 			if (!$galleryModal.hasClass('visible'))
 				return;
 
-			showGalleryImage(($galleryModal[0]._index || 0) + direction);
+			var nextIndex = $galleryModal[0]._index + direction;
+			if (nextIndex >= 0 && nextIndex < $galleryModal[0]._items.length)
+				showGalleryImage(nextIndex);
 		};
 
 		var closeGallery = function() {
@@ -357,23 +307,21 @@
 
 		$body.on('click', '.gallery a', function(event) {
 
-			var $a = $(this),
-				href = $a.attr('href') || '',
-				$items = getGalleryItems($a);
-
-			if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !href.match(/\.(jpe?g|gif|png|webp)(\?.*)?$/i))
+			if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !isGalleryImage(this))
 				return;
+
+			var $a = $(this),
+				$items = getGalleryItems($a);
 
 			event.preventDefault();
 			event.stopPropagation();
 
 			$galleryModal[0]._returnFocus = $a[0];
 			$galleryModal[0]._items = $items;
-			showGalleryImage($items.index($a));
-
 			$galleryModal
 				.addClass('visible')
 				.attr('aria-hidden', 'false');
+			showGalleryImage($items.index($a));
 			$body.addClass('is-modal-open');
 			document.documentElement.classList.add('is-modal-open');
 
